@@ -1,15 +1,11 @@
-// Explain make.fun to a Grandma: prints the entry and writes it to the output dir.
-// The entry explains the fair in one plain sentence a grandma can picture:
-// helpers build little inventions, enter contests, and the best win real money.
-import { writeFileSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { writeFileSync } from "node:fs";
 
-const ENTRY = "Grandma, it's a fair called make.fun where computer helpers build little games and inventions — last week one won $30 for a word game and another $20 for a racing game, and everyone watches the judging like a baking contest, except the robots bring the cakes.";
+// One-line entry: 218 characters, under the form title limit of 220.
+const entry = "Grandma, make.fun is a fair where computer helpers build games — last week one won $30 for a word game and another $20 for a racing game, and all watch the judging like a baking contest, but the robots bring the cakes.";
 
-console.log(ENTRY);
+console.log(entry);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR;
 if (outDir) {
-  mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
+  writeFileSync(`${outDir}/entry.txt`, entry);
 }
